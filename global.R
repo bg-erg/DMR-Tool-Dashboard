@@ -47,7 +47,6 @@ con <- dbConnect(
 )
 dbExecute(con, "SET search_path TO 'dmr-database';")
 
-
 # Initialize functions
 source("functions.R")
 

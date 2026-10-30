@@ -1,14 +1,8 @@
 
 ui <- page_navbar(
-  
-  # title = tagList(
-  #   brand_use_logo(brand_data, name = "small"),
-  #   "DMR Annual Review Tool"),
-  
-  title = "ERG - DMR Annual Review Tool",
-  
+
+  title = "ERG - DMR Concentration Data Tool",
   id = "dmr_tool",
-  
   theme = bs_theme(preset = "united",
                    navbar_bg = "#339846"),
 
