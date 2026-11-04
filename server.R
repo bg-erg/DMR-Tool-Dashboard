@@ -116,6 +116,15 @@ server <- function(input, output, session) {
       
     } else {
       selected_psc <<- NULL
+      
+      xwalk_psc <- tbl(con, "xwalk_psc_pollcodes")%>%
+        distinct(npdes_permit_number, pollutant_code, psc_code) # effectively the same as reframe
+
+      query <- query%>%
+        inner_join(xwalk_psc, 
+                   by = join_by(npdes_permit_number == npdes_permit_number, 
+                                pollutant_code == pollutant_code))
+      
     }
     
     

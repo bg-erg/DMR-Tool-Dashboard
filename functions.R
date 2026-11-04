@@ -25,8 +25,13 @@ fn_get_input_choices <- function(db_path = "inputs/dmr-database.db",
   pollutant_choices <- dbReadTable(con, "pollutant_list")$pollutant_description
   pollutant_choices <- pollutant_choices[!is.na(pollutant_choices)]
   
-  state_choices <- dbReadTable(con, "states_list")$state
-  state_choices <- state_choices[!is.na(state_choices)]
+  #state_choices <- dbReadTable(con, "states_list")$state
+  #state_choices <- state_choices[!is.na(state_choices)]
+  
+  state_choices <- dbReadTable(con, "states_list")%>%
+    mutate(state_full = paste0(state_name, " (", state, ")"))
+  state_choices <- setNames(state_choices$state, state_choices$state_full)
+  
   
   psc_choices <- dbReadTable(con, "xwalk_psc_code_to_desc")$psc_full
 
@@ -121,7 +126,6 @@ fn_get_summary_stats <- function(dmr_dat_mod){
   ## Summarize by PSC and Pollutant ------------------------------------------
   # To account for overrepresentation of some facilities, we average by date then 
   # monitoring location then facility, then PSC,
-  
   
   dmr_summary <- dmr_dat_mod%>%
     summarize(average_concentration_mg_l_mod = mean(average_concentration_mg_l_mod, na.rm = TRUE),

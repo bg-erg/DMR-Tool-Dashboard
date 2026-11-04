@@ -5,7 +5,7 @@ suppressPackageStartupMessages({
   library(shiny, lib.loc = "dependencies")
   library(bslib, lib.loc = "dependencies")
   library(DBI, lib.loc = "dependencies")
-  library(RSQLite, lib.loc = "dependencies")
+#  library(RSQLite, lib.loc = "dependencies")
   library(ggplot2, lib.loc = "dependencies")
   library(DT, lib.loc = "dependencies")
   library(tidyverse, lib.loc = "dependencies")
@@ -18,7 +18,23 @@ suppressPackageStartupMessages({
   }
   )
 
+# Get package information for reference
 
+pkg_list <- (.packages())
+
+pkg_details <- data.frame(pkg_name = character(), 
+                          pkg_version = character())
+
+for(i in 1:length(pkg_list)){
+  print(i)
+  
+  pkg_details <- pkg_details%>%
+    add_row(pkg_name = pkg_list[i], 
+            pkg_version = as.character(packageVersion(pkg_list[i])))
+              
+}
+sessionInfo()
+pkg_details
 # suppressPackageStartupMessages({
 #   library(shiny)
 #   library(bslib)
