@@ -310,19 +310,14 @@ fn_get_sic_summary_stats <- function(dmr_dat_mod){
 }
 
 
-
-
 # File Export Functions ---------------------------------------------------
-
-
-
-
 
 # Filename for Summary Data -----------------------------------
 
-fn_summ_dat_filename <- function(file_extension = ".xlsx"){
+fn_summ_dat_filename <- function(file_extension = ".xlsx", 
+                                 dat_yr){
   export_file_name <- paste0("DMR_",
-                             selected_year,
+                             dat_yr,
                              "_Summary_Data_",
                              format(Sys.Date(), "%Y.%m.%d"),
                              file_extension)
@@ -333,15 +328,14 @@ fn_summ_dat_filename <- function(file_extension = ".xlsx"){
 
 # Filename for Full Dataset -----------------------------------
 
-fn_full_dat_filename <- function(file_extension = ".csv"){
+fn_full_dat_filename <- function(file_extension = ".csv",
+                                 dat_yr){
   
-  
-  export_file_name <- paste0("DMR_", 
-                             selected_year,
-                             "_Full_Data_",
-                             format(Sys.Date(), "%Y.%m.%d"),
-                             file_extension)
-  
+    export_file_name <- paste0("DMR_", 
+                               dat_yr,
+                               "_Full_Data_",
+                               format(Sys.Date(), "%Y.%m.%d"),
+                               file_extension)
   
   return(export_file_name)
 }
