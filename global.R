@@ -1,26 +1,25 @@
-# Eventually make it so required packages are all saved in a local subdirectory
-# Being buggy rn
+
 
 suppressPackageStartupMessages({
-  library(shiny, lib.loc = "dependencies")
-  library(bslib, lib.loc = "dependencies")
-  library(DBI, lib.loc = "dependencies")
-#  library(RSQLite, lib.loc = "dependencies")
-  library(ggplot2, lib.loc = "dependencies")
-  library(DT, lib.loc = "dependencies")
-  library(tidyverse, lib.loc = "dependencies")
-  library(waiter, lib.loc = "dependencies")
-  library(openxlsx, lib.loc = "dependencies")
-  library(dbplyr, lib.loc = "dependencies")
-  library(scales, lib.loc = "dependencies")
-  library(tidytext, lib.loc = "dependencies")
-  
+  library(renv)
+  library(shiny)
+  library(bslib)
+  library(DBI)
+  library(ggplot2)
+  library(DT)
+  library(tidyverse)
+  library(waiter)
+  library(openxlsx)
+  library(dbplyr)
+  library(tidytext)
+  library(scales)
   }
   )
 
 # Get package information for reference
 
 pkg_list <- (.packages())
+pkg_list
 
 pkg_details <- data.frame(pkg_name = character(), 
                           pkg_version = character())
@@ -35,21 +34,6 @@ for(i in 1:length(pkg_list)){
 }
 sessionInfo()
 pkg_details
-# suppressPackageStartupMessages({
-#   library(shiny)
-#   library(bslib)
-#   library(DBI)
-#   library(RSQLite)
-#   library(ggplot2)
-#   library(DT)
-#   library(tidyverse)
-#   library(waiter)
-#   library(openxlsx)
-#   library(dbplyr)
-#   library(tidytext)
-#   library(scales)
-# })
-
 
 options(shiny.reactlog=TRUE) 
 
