@@ -307,7 +307,8 @@ server <- function(input, output, session) {
   
   # Download CSV
   output$download_full_data_csv <- downloadHandler(
-    filename = fn_full_dat_filename(file_extension = ".csv"),
+    filename = fn_full_dat_filename(file_extension = ".csv", 
+                                    dat_yr = selected_year),
     
     content = function(file) {
       w_dl$show()
@@ -320,7 +321,8 @@ server <- function(input, output, session) {
 
   # Download as CSV
   output$download_summary_data_csv <- downloadHandler(
-    filename = fn_summ_dat_filename(file_extension = ".csv"),
+    filename = fn_summ_dat_filename(file_extension = ".csv",
+                                    dat_yr = selected_year),
     
     content = function(file) {
       w_dl$show() # show and hide loading overlay
