@@ -1,5 +1,6 @@
 
-
+# Load packages; requires renv package, which is saved in this directory so I don't 
+# we need to specify the library location? 
 suppressPackageStartupMessages({
   library(renv)
   library(shiny)
@@ -16,10 +17,8 @@ suppressPackageStartupMessages({
   }
   )
 
-# Get package information for reference
-
+# Get package information for reference ----------------------------------------
 pkg_list <- (.packages())
-pkg_list
 
 pkg_details <- data.frame(pkg_name = character(), 
                           pkg_version = character())
@@ -30,12 +29,14 @@ for(i in 1:length(pkg_list)){
   pkg_details <- pkg_details%>%
     add_row(pkg_name = pkg_list[i], 
             pkg_version = as.character(packageVersion(pkg_list[i])))
-              
 }
 sessionInfo()
-pkg_details
 
-options(shiny.reactlog=TRUE) 
+# Debug options
+options(shiny.reactlog=FALSE) 
+
+
+# Connect to PostgreSQL database with ReadOnly user -----------------------
 
 con <- dbConnect(
   RPostgres::Postgres(),
@@ -45,12 +46,14 @@ con <- dbConnect(
   user = "dmr_readonly_user",
   password = "dmr-dashboard-database-access"
 )
-dbExecute(con, "SET search_path TO 'dmr-database';")
+dbExecute(con, "SET search_path TO 'dmr-database';") # Only look in the dmr-database schema, for simplicity
 
-# Initialize functions
+
+# Initialize functions ----------------------------------------------------
 source("functions.R")
 
-# Get user choices from database
+
+# Get user choices from database ------------------------------------------
 user_choices <- fn_get_input_choices()
 
 # Define Waiter Settings --------------------------------------------------------

@@ -25,9 +25,6 @@ fn_get_input_choices <- function(db_path = "inputs/dmr-database.db",
   pollutant_choices <- dbReadTable(con, "pollutant_list")$pollutant_description
   pollutant_choices <- pollutant_choices[!is.na(pollutant_choices)]
   
-  #state_choices <- dbReadTable(con, "states_list")$state
-  #state_choices <- state_choices[!is.na(state_choices)]
-  
   state_choices <- dbReadTable(con, "states_list")%>%
     mutate(state_full = paste0(state_name, " (", state, ")"))
   state_choices <- setNames(state_choices$state, state_choices$state_full)

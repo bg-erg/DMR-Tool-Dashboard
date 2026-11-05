@@ -1,7 +1,7 @@
 
 ui <- page_navbar(
 
-  title = "ERG - DMR Concentration Data Tool v0.1",
+  title = "ERG - DMR Concentration Data Tool (v0.1)",
   id = "dmr_tool",
   theme = bs_theme(preset = "united",
                    navbar_bg = "#339846"),
