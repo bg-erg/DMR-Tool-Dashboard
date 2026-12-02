@@ -131,7 +131,7 @@ fn_get_summary_stats <- function(dmr_dat_mod){
                       pollutant_code,
                       pollutant_description,
                       npdes_permit_number,
-                      monitoring_location_code,
+                      outfall_number, # REPLACED monitoring_location_code WITH outfall_number
                       monitoring_period_date))%>%
     mutate(average_concentration_mg_l_mod = na_if(average_concentration_mg_l_mod, NaN))%>%
     # Average by PSC, Pollutant, Facility, and Monitoring Point
@@ -141,7 +141,7 @@ fn_get_summary_stats <- function(dmr_dat_mod){
                       pollutant_code,
                       pollutant_description,
                       npdes_permit_number,
-                      monitoring_location_code))%>%
+                      outfall_number))%>%
     mutate(average_concentration_mg_l_mod = na_if(average_concentration_mg_l_mod, NaN))%>%
     # Average by PSC, Pollutant, and Facility
     summarize(average_concentration_mg_l_mod = mean(average_concentration_mg_l_mod, na.rm = TRUE),
@@ -228,7 +228,7 @@ fn_get_sic_summary_stats <- function(dmr_dat_mod){
                       pollutant_code,
                       pollutant_description,
                       npdes_permit_number,
-                      monitoring_location_code,
+                      outfall_number,
                       monitoring_period_date))%>%
     mutate(average_concentration_mg_l_mod = na_if(average_concentration_mg_l_mod, NaN))%>%
     # Average by SIC, Pollutant, Facility, and Monitoring Point
@@ -238,7 +238,7 @@ fn_get_sic_summary_stats <- function(dmr_dat_mod){
                       pollutant_code,
                       pollutant_description,
                       npdes_permit_number,
-                      monitoring_location_code))%>%
+                      outfall_number))%>%
     mutate(average_concentration_mg_l_mod = na_if(average_concentration_mg_l_mod, NaN))%>%
     # Average by SIC, Pollutant, and Facility
     summarize(average_concentration_mg_l_mod = mean(average_concentration_mg_l_mod, na.rm = TRUE),
