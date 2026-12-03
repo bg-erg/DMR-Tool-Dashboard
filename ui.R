@@ -45,15 +45,21 @@ ui <- page_navbar(
                              ), 
               multiple = FALSE,
               selectize = TRUE,
-              width = "70%")#,
-            
-            # actionButton(
-            #   inputId = "confirm_demo_dat",
-            #   label = "Get Demo Data",
-            #   class = "btn-primary", # Make full width
-            #   icon = icon("database"))
+              width = "70%")
             ),
           
+          input_switch(
+            id = "use_corrected_data", 
+            label = tags$div("Use Corrected DMR Data?",
+                             tags$div("Corrected data provided by facilities after initial submission",
+                                      class = "text-muted small" # Bootstrap classes for smaller, muted text
+                                      )),
+            value = TRUE),
+          
+          input_switch(
+            id = "remove_outliers", 
+            label = "Remove Outliers?",
+            value = TRUE),
           
 
           ### Select How to Handle NDs ------------------------------------------------

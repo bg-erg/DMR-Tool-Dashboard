@@ -53,6 +53,52 @@ server <- function(input, output, session) {
                  selected_tab)%>%
       filter(facility_type_indicator != "POTW")
     
+    # Use Corrected Data ------------------------------------------------------
+
+    if(input$use_corrected_data == TRUE){
+      selected_tab_updated_data <- case_when(selected_year == "2024" & selected_nd_method == "Half" ~ 'dmr_updates_2024_dat_nd_as_half',
+                                             selected_year == "2024" & selected_nd_method == "Zero" ~ 'dmr_updates_2024_dat_nd_as_zero')
+      
+      updated_dat <- tbl(con,
+                         selected_tab_updated_data)%>%
+        filter(facility_type_indicator != "POTW")%>%
+        collect()
+      
+      updated_facs <- updated_dat%>%
+        reframe(.by = npdes_permit_number)
+      
+      # Update query
+      query <- query%>%
+        filter(!npdes_permit_number %in% updated_facs$npdes_permit_number)%>%
+        rows_append(x = .,
+                    y = updated_dat,
+                    copy = TRUE,      # Copies local 'new_rows' to a temporary DB table
+                    in_place = FALSE   # Do not modify the actual data table
+        )
+    }
+    
+    # Remove Outliers ---------------------------------------------------------
+    
+    if(input$remove_outliers == TRUE){
+      
+      outlier_facs <- tbl(con,
+                          "outliers")%>%
+        filter(year == "2024")%>%
+        collect()%>%
+        reframe(.by = c(npdes_permit_number))
+      
+      query <- query%>%
+        filter(!npdes_permit_number %in% outlier_facs$npdes_permit_number)
+  
+      
+          
+    }
+    
+    
+      
+    
+
+    
     
     # Permit Type -------------------------------------------------------------
 
@@ -186,25 +232,6 @@ server <- function(input, output, session) {
       df <- user_query()%>%
         collect()
       
-      # 
-      # # Append PSC Codes --------------------------------------------------------
-      # message("Appending PSC Codes")
-      # df<-df%>%
-      #   left_join(xwalk_psc, 
-      #             by = join_by(npdes_permit_number,
-      #                          pollutant_code),
-      #             relationship = "many-to-many")
-      
-      # Filter for PSC Codes Defined by User ------------------------------------
-  
-      # # PSC Codes aren't included in the database table, so we can't filter them
-      # # out with the SQL query. So instead we join and filter out here. 
-      # if (is.null(selected_psc) == FALSE && length(selected_psc) > 0) {
-      #   df <- df%>%
-      #     filter(psc_code %in% selected_psc)
-      # } else{
-      # }
-      # 
       message("Query complete! Total rows retrieved: ", nrow(df))
       message("\nData snapshot columns: ", paste(colnames(df), collapse = ", "))
       
